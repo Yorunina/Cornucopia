@@ -1,11 +1,14 @@
-package com.pizza573.cornucopia.handler;
+package com.bmtultra.cornucopia.handler;
 
-import com.pizza573.cornucopia.Cornucopia;
-import com.pizza573.cornucopia.init.ModItems;
-import com.pizza573.cornucopia.item.CornucopiaItem;
+
+import com.bmtultra.cornucopia.Cornucopia;
+import com.bmtultra.cornucopia.init.ModItems;
+import com.bmtultra.cornucopia.item.CornucopiaItem;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
@@ -16,11 +19,17 @@ public class ModClientEventHandler
     @SubscribeEvent
     public static void propertyOverride(FMLClientSetupEvent event)
     {
-        // 添加自定义物品渲染，通过 weight 切换丰饶角贴图
         ItemProperties.register(
                 ModItems.CORNUCOPIA.get(),
                 new ResourceLocation(Cornucopia.MOD_ID, "weight"),
                 (stack, level, entity, seed) -> CornucopiaItem.getWeightDisplay(stack)
         );
+    }
+
+    @SubscribeEvent
+    public static void buildCreativeModeTabs(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
+            event.accept(ModItems.CORNUCOPIA.get());
+        }
     }
 }
